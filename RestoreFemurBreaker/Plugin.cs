@@ -1,36 +1,30 @@
-using Exiled.API.Enums;
-using Exiled.API.Features;
-using events = Exiled.Events.Handlers;
-using labEvents = LabApi.Events.Handlers;
+using LabApi.Events.CustomHandlers;
+using LabApi.Features;
+using LabApi.Loader.Features.Plugins;
 
 namespace RestoreFemurBreaker;
 
-public class Plugin : Plugin<Config>
+public class RestoreFemurBreaker : Plugin<Config>
 {
-	private EventHandlers EventHandlers;
-	public override Version Version { get; } = new Version( 1, 0, 1 );
-	public override Version RequiredExiledVersion { get; } = new Version( 9, 15, 0 );
+	public override string Name => "Restore Femur Breaker";
+	public override string Description => "Random chance of closing only Gate A, only Gate B, both gates, or neither gate after the nuke is activated.";
 	public override string Author { get; } = "OPGman";
-	public override PluginPriority Priority { get; } = PluginPriority.Medium;
+    public override Version Version => new( 2, 0, 0 );
+    public override Version RequiredApiVersion { get; } = new Version( LabApiProperties.CompiledVersion );
 
-	public override void OnEnabled()
+	public static RestoreFemurBreaker Instance = null!;
+	public EventHandlers Events { get; } = new();
+
+	public override void Enable()
 	{
-		base.OnEnabled();
-		EventHandlers = new EventHandlers( this );
-		events.Server.RoundStarted += EventHandlers.OnRoundStart;
-		events.Player.InteractingDoor += EventHandlers.OnDoorInteract;
-		labEvents.PlayerEvents.Death += EventHandlers.OnPlayerDeath;
-		labEvents.ObjectiveEvents.ActivatedGeneratorCompleted += EventHandlers.OnGeneratorFinish;
+		Instance = this;
+		CustomHandlersManager.RegisterEventsHandler( Events );
 		AudioClipStorage.LoadClip( Config.SoundPath, "femur_breaker" );
 	}
 
-	public override void OnDisabled()
+	public override void Disable()
 	{
-		base.OnDisabled();
-		EventHandlers = null;
-		events.Server.RoundStarted -= EventHandlers.OnRoundStart;
-		events.Player.InteractingDoor -= EventHandlers.OnDoorInteract;
-		labEvents.PlayerEvents.Death -= EventHandlers.OnPlayerDeath;
-		labEvents.ObjectiveEvents.ActivatedGeneratorCompleted -= EventHandlers.OnGeneratorFinish;
+		Instance = null!;
+		CustomHandlersManager.UnregisterEventsHandler( Events );
 	}
 }

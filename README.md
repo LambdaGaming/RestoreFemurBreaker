@@ -1,5 +1,5 @@
 # Restore Femur Breaker
- EXILED plugin for SCP:SL that brings the femur breaker back as an option to recontain SCP-106.
+ SCP:SL LabAPI plugin that brings the femur breaker back as an option to recontain SCP-106.
 
 # How It Works
  This version of the femur breaker works differently from the original to fit within the current game balance, and the current layout of SCP-106's room. Two conditions need to be met for the femur breaker to be activated:

@@ -29,7 +29,7 @@ public class EventHandlers : CustomEventsHandler
 		foreach ( var ply in Player.List )
 		{
 			if ( ply.Role == RoleTypeId.Scp106 )
-				ply.Kill( "Recontainment", "SCP 1 0 6 CONTAINED SUCCESSFULLY" );
+				ply.Kill( "Femur Breaker", "SCP 1 0 6 CONTAINED SUCCESSFULLY" );
 		}
 	}
 
@@ -86,7 +86,7 @@ public class EventHandlers : CustomEventsHandler
 			{
 				Timing.RunCoroutine( Contain106() );
 				Room rm = Room.Get( RoomName.Hcz106 ).First();
-				rm.LightController?.OverrideLightsColor = Color.clear;
+				rm.LightController?.LightsEnabled = false;
 				ev.Door.Lock( DoorLockReason.NoPower, true );
 				total = 0;
 			}
